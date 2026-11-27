@@ -28,9 +28,9 @@
   [hidden] { display: none !important; }
 
   .hud { position: fixed; left: 0; right: 0; top: 0; pointer-events: none;
-    padding: calc(env(safe-area-inset-top, 0px) + 12px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+    padding: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 12px) max(16px, var(--sa-right, env(safe-area-inset-right, 0px))) 0 max(16px, var(--sa-left, env(safe-area-inset-left, 0px)));
     display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .xp { position: fixed; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top, 0px) + 6px); background: rgba(255,255,255,.06); pointer-events: none; }
+  .xp { position: fixed; left: 0; right: 0; top: 0; height: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 6px); background: rgba(255,255,255,.06); pointer-events: none; }
   .xp-fill { position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: #5fe0a8; transition: width .12s; }
   .lvl { font-size: 12px; color: #5fe0a8; font-weight: 700; margin-top: 4px; }
   .label { font-size: 11px; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
@@ -46,12 +46,12 @@
   .wave { font-family: var(--font-display); font-size: 20px; line-height: 1.1; }
   .kills { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-  .bossbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  .bossbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sa-bottom, env(safe-area-inset-bottom, 0px)) + 22px);
     width: min(72vw, 320px); text-align: center; pointer-events: none; display: flex; flex-direction: column; gap: 8px; }
   .bossbar .bname { font-family: var(--font-display); font-size: 15px; color: #d9a3ff; margin-bottom: 3px; }
   .bossbar .bbar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden; }
   .bossbar .bfill { height: 100%; width: 100%; background: #b36cff; transition: width .1s; }
-  .minimap { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 84px);
+  .minimap { position: fixed; right: max(12px, var(--sa-right, env(safe-area-inset-right, 0px))); top: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 84px);
     width: 92px; height: 92px; border-radius: 10px; background: rgba(10,13,16,.7); border: 1px solid rgba(255,255,255,.15); pointer-events: none; }
   .banner { position: fixed; left: 0; right: 0; top: 30%; text-align: center; pointer-events: none;
     font-family: var(--font-display); font-size: 36px; color: var(--accent); text-shadow: 0 3px 0 rgba(0,0,0,.5);
@@ -60,7 +60,7 @@
 
   .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
     background: rgba(12,15,18,.88); text-align: center; overflow-y: auto;
-    padding: calc(env(safe-area-inset-top, 0px) + 24px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px)); }
+    padding: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 24px) max(16px, var(--sa-right, env(safe-area-inset-right, 0px))) calc(var(--sa-bottom, env(safe-area-inset-bottom, 0px)) + 24px) max(16px, var(--sa-left, env(safe-area-inset-left, 0px))); }
   .screen h1 { font-family: var(--font-display); font-weight: 400; font-size: 48px; margin: 0; text-wrap: balance; }
   .screen h2 { font-family: var(--font-display); font-weight: 400; font-size: 34px; margin: 0; color: var(--accent); }
   .screen h2.gold { color: var(--gold); }
@@ -181,7 +181,7 @@
   /* ---------- 로비 (픽셀풍 메인화면) ---------- */
   .pxf { font-family: "Press Start 2P", var(--font-display); }
   #startScreen.lobby { padding: 0; gap: 0; justify-content: flex-start; align-items: stretch; background: #10131a; overflow: hidden; }
-  .topbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 8px;
+  .topbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 10px) 12px 8px;
     background: #1a1f2e; border-bottom: 3px solid #0a0c12; }
   .avatar { width: 40px; height: 40px; background: #2d3650; border: 3px solid #0a0c12; box-shadow: inset -3px -3px 0 rgba(0,0,0,.35), inset 3px 3px 0 rgba(255,255,255,.12);
     image-rendering: pixelated; flex: none; }
@@ -238,7 +238,7 @@
   .pxbtn.small { font-size: 15px; padding: 10px 14px; width: auto; }
   .pxbtn.dark { background: #2e3650; color: var(--fg); box-shadow: inset -4px -4px 0 #1b2134, inset 4px 4px 0 #46507a; }
   .pxbtn.ad { background: #4b4fc7; color: #fff; box-shadow: inset -4px -4px 0 #2f3290, inset 4px 4px 0 #7c80ff; }
-  .tabbar { display: grid; grid-template-columns: repeat(6, 1fr); background: #1a1f2e; border-top: 3px solid #0a0c12; padding-bottom: env(safe-area-inset-bottom, 0px); flex: none; }
+  .tabbar { display: grid; grid-template-columns: repeat(6, 1fr); background: #1a1f2e; border-top: 3px solid #0a0c12; padding-bottom: var(--sa-bottom, env(safe-area-inset-bottom, 0px)); flex: none; }
   .tab { position: relative; background: none; border: 0; border-right: 2px solid #0a0c12; color: var(--muted); font: 700 11px var(--font-body); padding: 6px 0 8px; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .tab:last-child { border-right: 0; }
@@ -259,7 +259,7 @@
   .itm.eq::after { content: "E"; position: absolute; top: 1px; right: 3px; font: 400 8px "Press Start 2P", monospace; color: var(--accent); }
   .empty { color: var(--muted); font-size: 13px; padding: 16px; background: #171c29; border: 2px dashed #2b3347; text-align: center; line-height: 1.6; }
   .sheet { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; z-index: 5; }
-  .sheet-box { width: min(100%, 420px); background: #1c2233; border: 3px solid #0a0c12; border-bottom: 0; padding: 18px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  .sheet-box { width: min(100%, 420px); background: #1c2233; border: 3px solid #0a0c12; border-bottom: 0; padding: 18px 16px calc(var(--sa-bottom, env(safe-area-inset-bottom, 0px)) + 18px);
     display: flex; flex-direction: column; gap: 10px; text-align: left; }
   .sheet-top { display: flex; gap: 12px; align-items: center; }
   .sheet-top canvas { width: 64px; height: 64px; image-rendering: pixelated; background: #232a3d; border: 3px solid #0a0c12; }
@@ -282,8 +282,18 @@
   .tab.locked { opacity: .35; }
   .tab.locked::after { content: "잠김"; position: absolute; top: 4px; right: 8px; font-size: 9px; color: var(--muted); }
   .newopen { color: #5fe0a8; font-weight: 700; }
+  #ratingSplash { position: fixed; inset: 0; z-index: 9999; background: #0b0e14; display: grid; place-items: center; transition: opacity .4s; padding: 16px; }
+  #ratingSplash.out { opacity: 0; pointer-events: none; }
+  #ratingSplash .rs-box { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border-radius: 6px; max-width: 340px; }
+  #ratingSplash .rs-mark { width: 84px; height: 96px; flex: none; background: #f5a300; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+  #ratingSplash .rs-mark b { font: 400 52px/1 var(--font-display); }
+  #ratingSplash .rs-mark span { font: 700 12px var(--font-body); margin-top: 4px; }
+  #ratingSplash .rs-info { display: flex; flex-direction: column; gap: 10px; color: #1a1d24; text-align: left; }
+  #ratingSplash .rs-chips { display: flex; gap: 6px; }
+  #ratingSplash .rs-chip { border: 2px solid #1a1d24; border-radius: 4px; padding: 4px 8px; font: 700 14px var(--font-body); }
+  #ratingSplash small { font: 500 12px var(--font-body); color: #555; }
   .testbtn { background: none; border: 2px dashed #3a4258; color: var(--muted); font: 700 12px var(--font-body); padding: 8px 12px; cursor: pointer; }
-  .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 96px); transform: translateX(-50%); padding: 8px 14px; background: rgba(10,12,18,.9); border: 3px solid #0a0c12;
+  .toast { position: fixed; left: 50%; top: calc(var(--sa-top, env(safe-area-inset-top, 0px)) + 96px); transform: translateX(-50%); padding: 8px 14px; background: rgba(10,12,18,.9); border: 3px solid #0a0c12;
     font: 700 15px var(--font-body); pointer-events: none; opacity: 0; transition: opacity .25s; white-space: normal; max-width: 88vw; text-align: center; z-index: 6; }
   .toast.show { opacity: 1; }
   .loot-list { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -407,16 +417,6 @@
   .vip { display: inline-block; line-height: 1.4; margin-left: 4px; padding: 1px 5px; font: 700 10px var(--font-body); color: #10131a; background: var(--gold); vertical-align: 1px; }
   .sndbtn { font: inherit; color: inherit; cursor: pointer; }
   .sndbtn.off { opacity: .55; }
-  #ratingSplash { position: fixed; inset: 0; z-index: 9999; background: #0b0e14; display: grid; place-items: center; transition: opacity .4s; padding: 16px; }
-  #ratingSplash.out { opacity: 0; pointer-events: none; }
-  #ratingSplash .rs-box { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border-radius: 6px; max-width: 340px; }
-  #ratingSplash .rs-mark { width: 84px; height: 96px; flex: none; background: #f5a300; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
-  #ratingSplash .rs-mark b { font: 400 52px/1 var(--font-display); }
-  #ratingSplash .rs-mark span { font: 700 12px var(--font-body); margin-top: 4px; }
-  #ratingSplash .rs-info { display: flex; flex-direction: column; gap: 10px; color: #1a1d24; text-align: left; }
-  #ratingSplash .rs-chips { display: flex; gap: 6px; }
-  #ratingSplash .rs-chip { border: 2px solid #1a1d24; border-radius: 4px; padding: 4px 8px; font: 700 14px var(--font-body); }
-  #ratingSplash small { font: 500 12px var(--font-body); color: #555; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&family=Press+Start+2P&display=swap">
 
