@@ -407,6 +407,16 @@
   .vip { display: inline-block; line-height: 1.4; margin-left: 4px; padding: 1px 5px; font: 700 10px var(--font-body); color: #10131a; background: var(--gold); vertical-align: 1px; }
   .sndbtn { font: inherit; color: inherit; cursor: pointer; }
   .sndbtn.off { opacity: .55; }
+  #ratingSplash { position: fixed; inset: 0; z-index: 9999; background: #0b0e14; display: grid; place-items: center; transition: opacity .4s; padding: 16px; }
+  #ratingSplash.out { opacity: 0; pointer-events: none; }
+  #ratingSplash .rs-box { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border-radius: 6px; max-width: 340px; }
+  #ratingSplash .rs-mark { width: 84px; height: 96px; flex: none; background: #f5a300; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+  #ratingSplash .rs-mark b { font: 400 52px/1 var(--font-display); }
+  #ratingSplash .rs-mark span { font: 700 12px var(--font-body); margin-top: 4px; }
+  #ratingSplash .rs-info { display: flex; flex-direction: column; gap: 10px; color: #1a1d24; text-align: left; }
+  #ratingSplash .rs-chips { display: flex; gap: 6px; }
+  #ratingSplash .rs-chip { border: 2px solid #1a1d24; border-radius: 4px; padding: 4px 8px; font: 700 14px var(--font-body); }
+  #ratingSplash small { font: 500 12px var(--font-body); color: #555; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&family=Press+Start+2P&display=swap">
 
@@ -429,6 +439,16 @@
 <div class="bossbar" id="bossBar" hidden></div>
 <canvas class="minimap" id="minimap" width="184" height="184"></canvas>
 
+<!-- 등급 표시: 시작할 때 첫 화면 (게임산업법). 2.5초 뒤 또는 터치하면 닫힘 -->
+<div id="ratingSplash" role="dialog" aria-label="15세 이용가">
+  <div class="rs-box">
+    <div class="rs-mark"><b>15</b><span>15세이용가</span></div>
+    <div class="rs-info">
+      <div class="rs-chips"><span class="rs-chip">폭력성</span><span class="rs-chip">공포</span></div>
+      <small>이 게임은 15세 이상 이용할 수 있어요</small>
+    </div>
+  </div>
+</div>
 <div class="screen lobby" id="startScreen">
   <div class="topbar">
     <canvas class="avatar" id="avatar" width="16" height="16"></canvas>
@@ -5050,6 +5070,11 @@ $("nextBtn").addEventListener("click", () => openReady(Math.min(STAGE_COUNT, sta
 $("clearMenuBtn").addEventListener("click", showMenu);
 $("overMenuBtn").addEventListener("click", showMenu);
 showMenu();
+(() => {   // 등급 표시 첫 화면
+  const r = $("ratingSplash"); if (!r) return;
+  const close = () => { r.classList.add("out"); setTimeout(() => r.remove(), 450); };
+  r.addEventListener("click", close); setTimeout(close, 2500);
+})();
 requestAnimationFrame(loop);
 
 // 효과음: 버튼 딸깍, 소리 켜기/끄기
