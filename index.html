@@ -574,7 +574,7 @@ const CONFIG = {
     firstClearMul: 2, failPerWave: 4, failPerWaveStage: 2 },
   // ----- 매일 보상 (수치는 임의) -----
   daily: {
-    attendance: [ { coins: 50 }, { coins: 80 }, { drone: 1 }, { coins: 120 }, { revive: 1 }, { coins: 200 }, { coins: 300, hero: true } ],   // 12-08: 7일째 = 아직 없는 생존자 1명 (다 있으면 황금 권총 스킨)
+    attendance: [ { coins: 50 }, { coins: 80 }, { drone: 1 }, { coins: 120 }, { revive: 1 }, { coins: 200 }, { coins: 300, hero: true } ],   // 12-08: 7일째 = 아직 없는 생존자 1명 (처음 1번만. 그다음 황금 권총 스킨, 그다음부터 200 코인+드론권). 누적 출석(빠져도 안 끊김)
     idlePerHour: 20, idlePerClear: 5, idleCapHours: 8,      // 방치: 시간당 20 + 클리어한 스테이지당 5 (11-26 15→5)
     chestsPerDay: 3,
     allBonus: 100,     // 12-08: 일일 미션 3개 모두 완료 보너스 코인 (+ 드론권 1)
@@ -4184,10 +4184,10 @@ function giveReward(r) {
   if (r.drone) { progress.droneTickets += r.drone; parts.push(`드론권 ${r.drone}장`); }
   if (r.revive) { progress.reviveTickets += r.revive; parts.push(`부활권 ${r.revive}장`); }
   if (r.hero) {
-    const H = nextGiftHero();
-    if (H) { progress.heroGift = progress.heroGift || {}; progress.heroGift[H.id] = true; parts.push(`생존자 ${H.name} 합류!`); }
+    const H = nextGiftHero();   // 생존자는 계정당 1번만 (12-08 사용자)
+    if (H) { progress.attHero = true; progress.heroGift = progress.heroGift || {}; progress.heroGift[H.id] = true; parts.push(`생존자 ${H.name} 합류!`); }
     else if (!progress.skins.goldPistol) { progress.skins.goldPistol = true; parts.push("황금 권총 스킨"); }
-    else { progress.coins += 300; parts.push("300 코인"); }
+    else { progress.coins += 200; progress.droneTickets++; parts.push("200 코인 + 드론권 1장"); }
   }
   if (r.skin) {
     if (progress.skins[r.skin]) { progress.coins += 300; parts.push("(스킨 보유 중이라 300 코인)"); }
@@ -4196,8 +4196,8 @@ function giveReward(r) {
   save.store(progress);
   return parts.join(" + ");
 }
-function rewardText(r) { if (r.hero) { const H = nextGiftHero(); return H ? H.name : "스킨"; } return r.coins ? `${r.coins}` : r.drone ? "드론권" : r.revive ? "부활권" : ""; }
-function nextGiftHero() { return HEROES.find(h => !heroOpen(h.id)); }
+function rewardText(r) { if (r.hero) { const H = nextGiftHero(); return H ? H.name : progress.skins.goldPistol ? "드론권" : "스킨"; } return r.coins ? `${r.coins}` : r.drone ? "드론권" : r.revive ? "부활권" : ""; }
+function nextGiftHero() { return progress.attHero ? null : HEROES.find(h => !heroOpen(h.id)); }
 // 첫 클리어 선물 (12-08): 1 → 드론권·부활권, 2 → 장비 1개 (E등급)
 function firstClearGift(n) {
   if (n === 1) { progress.droneTickets++; progress.reviveTickets++; return "드론권 1장 + 부활권 1장"; }
