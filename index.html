@@ -4573,7 +4573,7 @@ function renderBattle() {
   const items = [
     ["m_att", "출석", attClaimable(), "att", () => openDaily()],
     ["m_mission", "미션", A.missions.some(m => !m.claimed && m.prog >= MISSIONS[m.id].goal), "mission", () => openDaily()],
-    ["m_idle", idle.hours >= CONFIG.daily.idleCapHours ? "방치 꽉 참!" : `방치 ${Math.floor(idle.hours)}시간`, idle.coins >= 10, "mission", () => openDaily()],
+    ["m_idle", idle.hours >= CONFIG.daily.idleCapHours ? "탭해서 보상을 받으세요!" : `방치 ${Math.floor(idle.hours)}시간`, idle.coins >= 10, "mission", () => openDaily()],
     ["m_chest", "광고 상자", A.chests < CONFIG.daily.chestsPerDay, "store", () => openDaily()],
     ["m_dex", "보스 도감", false, "dex", () => openDex()],
   ].filter(x => isOpen(x[3]));
